@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>විද්‍යාව 10 ශ්‍රේණිය</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Yaldevi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study companion for a grade 10 student, bright but tidy
+   IDEA a student's science exercise book: blue cover band, ruled paper, sticky notes stuck on each lesson
+   PICTURE the wall of colour sticky notes per lesson (the working thing); home is a shelf of lesson cards
+   COLOUR cover blue, paper white, ink navy; subject colours bio green, chem orange, phys blue; notes yellow pink green sky
+   TYPE Yaldevi 700 for headings + Noto Sans Sinhala for text
+   LAYOUT laptop: cover band then 3-4 column lesson grid / notes grid; phone: one column, tabs scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--paper:light-dark(#ffffff,#141d31);--ink:light-dark(#14213d,#e8edf7);--soft:light-dark(#5b6782,#a9b4cc);--line:light-dark(#dfe5f1,#26324d);--rule:light-dark(#eef2fa,#18223a);--cover:light-dark(#1c4fd6,#1a3a9e);--cover2:light-dark(#163fb0,#132c7a);--bio:#1e9e5a;--chem:#e8590c;--phys:#2b59ff;--ok:light-dark(#1e9e5a,#4fd68b);--bad:light-dark(#d6336c,#ff7aa5);--okbg:light-dark(#e6f7ee,#12301f);--badbg:light-dark(#fde8ef,#3a1424);--chip:light-dark(#eef2fb,#1c2742)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Yaldevi,"Noto Sans Sinhala",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cover{background:var(--cover);color:#fff;background-image:linear-gradient(90deg,var(--cover2) 0 10px,transparent 10px)}
+.cover h1{font-size:clamp(32px,5vw,50px)}
+.cover p{margin:.4em 0 0;opacity:.92;max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.meter{min-width:240px;flex:0 1 340px}
+.meter b{font-size:clamp(28px,4vw,40px);font-family:Yaldevi,sans-serif;display:block;line-height:1}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#ffe066;border-radius:99px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tools input{flex:1 1 260px;font-size:16px;padding:12px 14px;border-radius:12px;border:0;min-height:46px;color:#14213d;background:#fff}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:46px;background:#ffe066;color:#14213d;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+.btn.line{background:var(--chip);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 14px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:8px 0 16px}
+.sec-h h2{font-size:clamp(24px,3vw,32px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .n{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}
+.card h3{font-size:21px}
+.card .en{font-size:14px;color:var(--soft)}
+.card .mini{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:auto}
+.card .mini i{display:block;height:100%}
+.card .ct{font-size:13px;color:var(--soft)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.lhead h1{font-size:clamp(30px,4.6vw,48px);margin:6px 0 4px}
+.lhead .back{color:#fff;opacity:.9;font-size:15px}
+.secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.secs span{background:rgba(255,255,255,.15);border-radius:8px;padding:3px 10px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding:8px max(4vw,16px) 0}
+.tabs a{flex:none;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:600;color:var(--soft);min-height:44px}
+.tabs a[aria-current=page]{background:var(--chip);color:var(--ink)}
+.ruled{background-image:repeating-linear-gradient(var(--bg) 0 31px,var(--rule) 31px 32px)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 22px;padding-top:12px}
+.note{position:relative;color:#1d1d1d;padding:26px 18px 14px;border-radius:3px 3px 14px 3px;box-shadow:0 10px 18px -12px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.06);transform:rotate(var(--r));display:flex;flex-direction:column}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06)}
+.note h3{font-size:19px;margin-bottom:8px}
+.note p{margin:0;white-space:pre-line;font-size:15.5px;line-height:1.6}
+.note .mk{margin-top:12px;align-self:flex-start;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.45);border-radius:99px;padding:4px 12px;font-size:13px;min-height:34px;color:#1d1d1d}
+.note .mk[aria-pressed=true]{background:#1d1d1d;color:#fff}
+.note.done{opacity:.72}
+.qs{display:grid;gap:16px;max-width:900px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.q .qt{font-weight:600;margin:0 0 10px;white-space:pre-line}
+.q .qn{color:var(--soft);font-weight:700;margin-right:6px}
+.src{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 10px;margin:0 0 8px;background:var(--chip);color:var(--soft)}
+.src.ol{background:#ffe066;color:#5a3d00}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px;display:flex;gap:8px}
+.opts button b{color:var(--soft);flex:none}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.right{background:var(--okbg);border-color:var(--ok)}
+.opts button.wrong{background:var(--badbg);border-color:var(--bad)}
+.opts button:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:15px;white-space:pre-line}
+.fb.ok{background:var(--okbg)}
+.fb.no{background:var(--badbg)}
+.fb strong{display:block}
+details.ans{margin-top:10px}
+details.ans summary{display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border-radius:10px;background:var(--chip);font-weight:700;cursor:pointer;list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans div{margin-top:10px;padding:12px 14px;border-left:4px solid var(--ok);background:var(--okbg);border-radius:0 12px 12px 0;white-space:pre-line}
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.score b{font-family:Yaldevi,sans-serif;font-size:28px}
+table{border-collapse:collapse;width:100%;max-width:720px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+.pager a{flex:1 1 240px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper)}
+.pager small{display:block;color:var(--soft)}
+.res{display:grid;gap:10px;max-width:900px}
+.res a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.res small{color:var(--soft)}
+mark{background:#ffe066;color:#14213d;border-radius:3px}
+.empty{color:var(--soft);padding:20px 0}
+.qz{max-width:820px}
+.prog{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--cover)}
+.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.notes{gap:22px}.note{--r:0deg!important}.meter{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="band cover"><div class="wrap"><h1>විද්‍යාව 10 ශ්‍රේණිය</h1><p>පූරණය වෙමින්…</p></div></div></div>
+<script>window.LESSONS=[];function L(x){window.LESSONS.push(x)}function P(id,kind,q){var l=window.LESSONS.find(function(x){return x.id===id});if(l)l[kind].push(q)}</script>
+<script src="data/l01.js"></script><script src="data/l02.js"></script><script src="data/l03.js"></script><script src="data/l04.js"></script>
+<script src="data/l05.js"></script><script src="data/l06.js"></script><script src="data/l07.js"></script><script src="data/l08.js"></script>
+<script src="data/l09.js"></script><script src="data/l10.js"></script><script src="data/l11.js"></script><script src="data/l12.js"></script>
+<script src="data/l13.js"></script><script src="data/l14.js"></script><script src="data/l15.js"></script><script src="data/l16.js"></script>
+<script src="data/l17.js"></script><script src="data/l18.js"></script><script src="data/l19.js"></script><script src="data/l20.js"></script>
+<script src="data/pp2018.js"></script><script src="data/pp2019.js"></script><script src="data/pp2020.js"></script>
+<script src="data/pp2021.js"></script><script src="data/pp2022.js"></script><script src="data/pp2023.js"></script>
+<script>
+{
+const LS = window.LESSONS.sort((a, b) => a.id - b.id);
+// Fixed (seeded) shuffle of options so answers are spread across (1)-(4); past-paper and "all of the above" questions keep their order
+LS.forEach(l => l.mcq.forEach((q, i) => {
+  if (/O\/L/.test(q.src || "") || q.o.some(o => /ඉහත/.test(o))) return;
+  let s = l.id * 1000 + i * 7 + 13;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const idx = [0, 1, 2, 3];
+  for (let k = 3; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [idx[k], idx[j]] = [idx[j], idx[k]]; }
+  const right = q.o[q.a - 1];
+  q.o = idx.map(k => q.o[k]);
+  q.a = q.o.indexOf(right) + 1;
+}));
+const SUBJ = {"ජීව විද්‍යාව": ["bio", "var(--bio)"], "රසායන විද්‍යාව": ["chem", "var(--chem)"], "භෞතික විද්‍යාව": ["phys", "var(--phys)"]};
+const NOTE_COL = ["#ffe066", "#ffb3cf", "#b2ebab", "#a9dcff", "#ffcf99"];
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let store = {ans: {}, notes: {}, best: 0};
+try { store = Object.assign(store, JSON.parse(localStorage.getItem("sci10") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("sci10", JSON.stringify(store)); } catch (e) {} };
+let filter = "all";
+let quiz = null;
+
+const isOL = s => /O\/L/.test(s || "");
+const srcTag = s => s ? `<span class="src${isOL(s) ? " ol" : ""}">${esc(s)}</span>` : "";
+const subjTag = l => `<span class="tag" style="background:${SUBJ[l.subject][1]}">${esc(l.subject)}</span>`;
+const totalMcq = LS.reduce((n, l) => n + l.mcq.length, 0);
+const correctCount = l => l.mcq.filter((q, i) => store.ans[l.id + "-" + i] === q.a).length;
+const answeredCount = l => l.mcq.filter((q, i) => store.ans[l.id + "-" + i] != null).length;
+
+function cover(inner) { return `<div class="band cover"><div class="wrap">${inner}</div></div>`; }
+
+function home() {
+  const right = LS.reduce((n, l) => n + correctCount(l), 0);
+  const notes = LS.reduce((n, l) => n + l.notes.length, 0);
+  const sq = LS.reduce((n, l) => n + l.sq.length, 0);
+  const ol = LS.reduce((n, l) => n + l.mcq.filter(q => isOL(q.src)).length + l.sq.filter(q => isOL(q.src)).length, 0);
+  const pct = Math.round(100 * right / totalMcq);
+  const part = p => LS.filter(l => l.part === p && (filter === "all" || SUBJ[l.subject][0] === filter)).map(card).join("") || `<p class="empty">මෙම කොටසේ මෙම විෂය භාගයට අයත් පාඩම් නැත.</p>`;
+  app.innerHTML = cover(`
+    <div class="top"><div><h1>විද්‍යාව 10 ශ්‍රේණිය</h1>
+    <p>පෙළපොත I හා II කොටස් ඇසුරින් පාඩම් 20ක කෙටි සටහන් ${notes}ක්, බහුවරණ ප්‍රශ්න ${totalMcq}ක් හා ව්‍යුහගත ප්‍රශ්න ${sq}ක්. අ.පො.ස. (සා.පෙ.) 2016–2023 ප්‍රශ්න පත්‍ර ඇසුරින් සැකසූ ප්‍රශ්න ${ol}ක් ඇතුළත්.</p></div>
+    <div class="meter"><span>බහුවරණ – නිවැරදි</span><b>${right} / ${totalMcq}</b><div class="bar"><i style="width:${pct}%"></i></div></div></div>
+    <div class="tools"><input id="q" type="search" placeholder="සොයන්න: උදා. ඕම් නියමය, මවුලය, එන්සයිම…" aria-label="සොයන්න">
+    <a class="btn" href="#quiz">මිශ්‍ර පරීක්ෂණය</a><a class="btn ghost" href="#past">O/L ප්‍රශ්න</a></div>`) +
+    `<div class="band"><div class="wrap" id="body">
+    <div class="sec-h"><div class="chips" role="group" aria-label="විෂය භාගය">
+      ${[["all", "සියල්ල", ""], ["bio", "ජීව විද්‍යාව", "var(--bio)"], ["chem", "රසායන විද්‍යාව", "var(--chem)"], ["phys", "භෞතික විද්‍යාව", "var(--phys)"]].map(([k, t, c]) => `<button class="chip" data-f="${k}" aria-pressed="${filter === k}">${c ? `<span class="dot" style="background:${c}"></span>` : ""}${t}</button>`).join("")}
+    </div></div>
+    <div class="sec-h"><h2>පළමු කොටස</h2><span class="ct">පාඩම් 1 – 12</span></div><div class="grid">${part(1)}</div>
+    <div class="sec-h" style="margin-top:36px"><h2>දෙවන කොටස</h2><span class="ct">පාඩම් 13 – 20</span></div><div class="grid">${part(2)}</div>
+    <p class="foot">සටහන්: පෙළපොතේ අන්තර්ගතය ඇසුරින් සකස් කළ සාරාංශ හා පුහුණු ප්‍රශ්න. 'O/L … ඇසුරින්' ලෙස ලකුණු කළ ප්‍රශ්න එම වසරේ විභාග ප්‍රශ්නවල අදහස අනුව නැවත ලියා ඇත. ඔබේ පිළිතුරු මෙම උපාංගයේ පමණක් සුරැකේ.</p>
+    </div></div>`;
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; home(); });
+  const qi = document.getElementById("q");
+  qi.oninput = () => search(qi.value.trim());
+}
+
+function card(l) {
+  const c = correctCount(l), col = SUBJ[l.subject][1];
+  return `<a class="card" href="#l-${l.id}"><span class="n"><span>පාඩම ${l.id}</span>${subjTag(l)}</span>
+    <h3>${esc(l.title)}</h3><span class="en">${esc(l.en)}</span>
+    <span class="ct">සටහන් ${l.notes.length} • බහුවරණ ${l.mcq.length} • ව්‍යුහගත ${l.sq.length}</span>
+    <span class="mini" title="නිවැරදි ${c}/${l.mcq.length}"><i style="width:${100 * c / l.mcq.length}%;background:${col}"></i></span></a>`;
+}
+
+function search(t) {
+  const body = document.getElementById("body");
+  if (!t) { home(); document.getElementById("q").focus(); return; }
+  const low = t.toLowerCase(), hits = [];
+  const hl = s => esc(s).replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
+  const snip = s => { const i = s.toLowerCase().indexOf(low); return (i > 40 ? "…" : "") + s.slice(Math.max(0, i - 40), i + 90).replace(/\n/g, " ") + "…"; };
+  LS.forEach(l => {
+    l.notes.forEach((n, i) => { const s = n.t + "\n" + n.b; if (s.toLowerCase().includes(low)) hits.push([`#l-${l.id}`, "සටහන", l, n.t, snip(s)]); });
+    l.mcq.forEach((q, i) => { const s = q.q + " " + q.o.join(" ") + " " + q.e; if (s.toLowerCase().includes(low)) hits.push([`#l-${l.id}-mcq`, "බහුවරණ", l, q.q, snip(s)]); });
+    l.sq.forEach((q, i) => { const s = q.q + " " + q.a; if (s.toLowerCase().includes(low)) hits.push([`#l-${l.id}-sq`, "ව්‍යුහගත", l, q.q.split("\n")[0], snip(s)]); });
+  });
+  body.innerHTML = `<div class="sec-h"><h2>සෙවුම් ප්‍රතිඵල</h2><span class="ct">${hits.length}ක්</span></div>` +
+    (hits.length ? `<div class="res">${hits.slice(0, 60).map(h => `<a href="${h[0]}"><small>${h[1]} • පාඩම ${h[2].id} – ${esc(h[2].title)}</small><div><b>${hl(h[3].slice(0, 120))}</b></div><small>${hl(h[4])}</small></a>`).join("")}</div>` : `<p class="empty">“${esc(t)}” සඳහා ප්‍රතිඵල නැත. වෙනත් වචනයක් උත්සාහ කරන්න.</p>`);
+}
+
+function mcqHTML(l, i, num) {
+  const q = l.mcq[i], key = l.id + "-" + i, pick = store.ans[key];
+  const done = pick != null;
+  const opts = q.o.map((o, j) => {
+    const cls = done ? (j + 1 === q.a ? "right" : (j + 1 === pick ? "wrong" : "")) : "";
+    return `<button class="${cls}" data-k="${key}" data-j="${j + 1}" ${done ? "disabled" : ""}><b>(${j + 1})</b><span>${esc(o)}</span></button>`;
+  }).join("");
+  const fb = done ? `<div class="fb ${pick === q.a ? "ok" : "no"}"><strong>${pick === q.a ? "✔ නිවැරදියි!" : "✘ වැරදියි – නිවැරදි පිළිතුර (" + q.a + ")"}</strong>${esc(q.e)}</div>` : "";
+  return `<div class="q" id="m${key}">${srcTag(q.src)}<p class="qt"><span class="qn">${num}.</span>${esc(q.q)}</p><div class="opts">${opts}</div>${fb}</div>`;
+}
+
+function sqHTML(q, num) {
+  return `<div class="q">${srcTag(q.src)}<p class="qt"><span class="qn">${num}.</span>${esc(q.q)}</p><details class="ans"><summary>පිළිතුර පෙන්වන්න</summary><div>${esc(q.a)}</div></details></div>`;
+}
+
+function bindMcq(rerender) {
+  app.querySelectorAll(".opts button[data-k]").forEach(b => b.onclick = () => {
+    store.ans[b.dataset.k] = +b.dataset.j; save();
+    const [lid, i] = b.dataset.k.split("-").map(Number);
+    const l = LS.find(x => x.id === lid), box = document.getElementById("m" + b.dataset.k);
+    const num = box.querySelector(".qn").textContent.replace(".", "");
+    box.outerHTML = mcqHTML(l, i, num);
+    bindMcq(rerender); if (rerender) rerender();
+  });
+}
+
+function lesson(id, tab) {
+  const l = LS.find(x => x.id === id); if (!l) return home();
+  const T = [["", "කෙටි සටහන්", l.notes.length], ["mcq", "බහුවරණ", l.mcq.length], ["sq", "ව්‍යුහගත ප්‍රශ්න", l.sq.length], ["terms", "පාරිභාෂික වචන", l.terms.length]];
+  let body = "";
+  if (!tab) {
+    body = `<div class="notes">${l.notes.map((n, i) => { const k = l.id + "-" + i, d = !!store.notes[k];
+      return `<article class="note${d ? " done" : ""}" style="background:${NOTE_COL[i % 5]};--r:${((i * 37) % 5 - 2) * 0.6}deg"><h3>${esc(n.t)}</h3><p>${esc(n.b)}</p><button class="mk" data-n="${k}" aria-pressed="${d}">${d ? "✓ මතකයි" : "මතකයි ලෙස ලකුණු කරන්න"}</button></article>`; }).join("")}</div>`;
+  } else if (tab === "mcq") {
+    const c = correctCount(l), a = answeredCount(l);
+    body = `<div class="score" id="sc"><b>${c} / ${l.mcq.length}</b><span>නිවැරදි (පිළිතුරු දුන් ${a})</span><button class="btn line" id="rs">නැවත කරන්න</button></div><div class="qs">${l.mcq.map((q, i) => mcqHTML(l, i, i + 1)).join("")}</div>`;
+  } else if (tab === "sq") {
+    body = `<div class="qs">${l.sq.map((q, i) => sqHTML(q, i + 1)).join("")}</div>`;
+  } else {
+    body = `<div class="scroll"><table><thead><tr><th>සිංහල</th><th>English</th></tr></thead><tbody>${l.terms.map(t => `<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  const prev = LS.find(x => x.id === id - 1), next = LS.find(x => x.id === id + 1);
+  app.innerHTML = cover(`<div class="lhead"><a class="back" href="#home">← සියලු පාඩම්</a><div style="margin-top:12px">${subjTag(l)} <span style="opacity:.9">පාඩම ${l.id} • ${l.part === 1 ? "පළමු" : "දෙවන"} කොටස</span></div>
+    <h1>${esc(l.title)}</h1><div style="opacity:.9">${esc(l.en)}</div><div class="secs">${l.sections.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>`) +
+    `<nav class="tabs" aria-label="පාඩම් කොටස්">${T.map(([k, t, n]) => `<a href="#l-${id}${k ? "-" + k : ""}" ${k === (tab || "") ? 'aria-current="page"' : ""}>${t} (${n})</a>`).join("")}</nav>
+    <div class="band ${tab ? "" : "ruled"}"><div class="wrap">${body}
+    <div class="pager">${prev ? `<a href="#l-${prev.id}${tab ? "-" + tab : ""}"><small>← කලින් පාඩම</small>${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#l-${next.id}${tab ? "-" + tab : ""}" style="text-align:right"><small>ඊළඟ පාඩම →</small>${esc(next.title)}</a>` : ""}</div></div></div>`;
+  app.querySelectorAll(".mk").forEach(b => b.onclick = () => { const k = b.dataset.n; store.notes[k] = !store.notes[k]; save(); lesson(id, tab); });
+  if (tab === "mcq") {
+    const upd = () => { const sc = document.getElementById("sc"); sc.querySelector("b").textContent = `${correctCount(l)} / ${l.mcq.length}`; sc.querySelector("span").textContent = `නිවැරදි (පිළිතුරු දුන් ${answeredCount(l)})`; };
+    bindMcq(upd);
+    document.getElementById("rs").onclick = () => { l.mcq.forEach((q, i) => delete store.ans[l.id + "-" + i]); save(); lesson(id, tab); };
+  }
+}
+
+let pastYear = "all";
+function past() {
+  const yr = s => (String(s || "").match(/O\/L (\d{4})/) || [])[1];
+  const pick = s => isOL(s) && (pastYear === "all" || yr(s) === pastYear);
+  const years = [...new Set(LS.flatMap(l => [...l.mcq, ...l.sq].map(q => yr(q.src)).filter(Boolean)))].sort();
+  const count = y => LS.reduce((n, l) => n + [...l.mcq, ...l.sq].filter(q => yr(q.src) && (y === "all" || yr(q.src) === y)).length, 0);
+  const groups = LS.map(l => {
+    const m = l.mcq.map((q, i) => pick(q.src) ? mcqHTML(l, i, i + 1) : "").join("");
+    const s = l.sq.map((q, i) => pick(q.src) ? sqHTML(q, "ව" + (i + 1)) : "").join("");
+    return m || s ? `<div class="sec-h" style="margin-top:28px"><h2>පාඩම ${l.id} – ${esc(l.title)}</h2>${subjTag(l)}</div><div class="qs">${m}${s}</div>` : "";
+  }).join("");
+  app.innerHTML = cover(`<div class="lhead"><a class="back" href="#home">← සියලු පාඩම්</a><h1>O/L ප්‍රශ්න පත්‍ර ඇසුරින්</h1>
+    <p>${years[0]}–${years[years.length - 1]} අ.පො.ස. (සා.පෙ.) විද්‍යාව I හා II පත්‍රවල (සිංහල මාධ්‍ය) 10 ශ්‍රේණියේ පාඩම්වලට අදාළ ප්‍රශ්න ${count("all")}ක්, පාඩම් අනුව. ප්‍රශ්න එම අදහසම රැකෙන සේ නැවත ලියා ඇත.</p></div>`) +
+    `<div class="band"><div class="wrap"><div class="chips" role="group" aria-label="වර්ෂය">${["all", ...years].map(y => `<button class="chip" data-y="${y}" aria-pressed="${pastYear === y}">${y === "all" ? "සියලු වර්ෂ" : y} (${count(y)})</button>`).join("")}</div>${groups}</div></div>`;
+  app.querySelectorAll("[data-y]").forEach(b => b.onclick = () => { pastYear = b.dataset.y; past(); });
+  bindMcq(null);
+}
+
+function quizView() {
+  if (!quiz) {
+    app.innerHTML = cover(`<div class="lhead"><a class="back" href="#home">← සියලු පාඩම්</a><h1>මිශ්‍ර පරීක්ෂණය</h1><p>තෝරාගත් පාඩම්වලින් අහඹු බහුවරණ ප්‍රශ්න. එකින් එක පිළිතුරු දී අවසානයේ ලකුණු බලන්න.</p></div>`) +
+      `<div class="band"><div class="wrap qz"><h2 style="font-size:24px;margin-bottom:12px">පාඩම් තෝරන්න</h2>
+      <div class="chips" id="pk">${LS.map(l => `<button class="chip" data-id="${l.id}" aria-pressed="true">${l.id}. ${esc(l.title)}</button>`).join("")}</div>
+      <div class="chips" style="margin-top:14px"><button class="chip" id="all1">පළමු කොටස පමණි</button><button class="chip" id="all2">දෙවන කොටස පමණි</button><button class="chip" id="allx">සියල්ල</button></div>
+      <h2 style="font-size:24px;margin:24px 0 12px">ප්‍රශ්න ගණන</h2><div class="chips" id="cnt">${[10, 20, 40].map(n => `<button class="chip" data-n="${n}" aria-pressed="${n === 20}">${n}</button>`).join("")}</div>
+      <p style="margin-top:24px"><button class="btn" id="go">පරීක්ෂණය අරඹන්න</button> ${store.best ? `<span class="ct">හොඳම ලකුණ: ${store.best}%</span>` : ""}</p></div></div>`;
+    const pk = [...app.querySelectorAll("#pk .chip")];
+    pk.forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+    const setP = f => pk.forEach(b => b.setAttribute("aria-pressed", f(+b.dataset.id)));
+    document.getElementById("all1").onclick = () => setP(id => id <= 12);
+    document.getElementById("all2").onclick = () => setP(id => id > 12);
+    document.getElementById("allx").onclick = () => setP(() => true);
+    app.querySelectorAll("#cnt .chip").forEach(b => b.onclick = () => app.querySelectorAll("#cnt .chip").forEach(x => x.setAttribute("aria-pressed", x === b)));
+    document.getElementById("go").onclick = () => {
+      const ids = pk.filter(b => b.getAttribute("aria-pressed") === "true").map(b => +b.dataset.id);
+      if (!ids.length) return;
+      const n = +app.querySelector("#cnt [aria-pressed=true]").dataset.n;
+      const pool = [];
+      LS.filter(l => ids.includes(l.id)).forEach(l => l.mcq.forEach((q, i) => pool.push([l, i])));
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      quiz = {items: pool.slice(0, n), pos: 0, picks: []};
+      quizView();
+    };
+    return;
+  }
+  const {items, pos, picks} = quiz;
+  if (pos >= items.length) {
+    const right = items.filter(([l, i], k) => picks[k] === l.mcq[i].a).length, pct = Math.round(100 * right / items.length);
+    if (pct > (store.best || 0)) { store.best = pct; save(); }
+    const wrong = items.map(([l, i], k) => picks[k] === l.mcq[i].a ? "" : `<div class="q">${srcTag("පාඩම " + l.id + " – " + l.title)}<p class="qt">${esc(l.mcq[i].q)}</p><div class="fb no"><strong>ඔබේ පිළිතුර (${picks[k]}) • නිවැරදි (${l.mcq[i].a}) ${esc(l.mcq[i].o[l.mcq[i].a - 1])}</strong>${esc(l.mcq[i].e)}</div></div>`).join("");
+    app.innerHTML = cover(`<div class="lhead"><a class="back" href="#home">← සියලු පාඩම්</a><h1>ලකුණු: ${right} / ${items.length} (${pct}%)</h1><p>${pct >= 75 ? "විශිෂ්ටයි! දිගටම කරගෙන යන්න." : pct >= 50 ? "හොඳයි. වැරදුණු ප්‍රශ්න නැවත බලන්න." : "අදාළ පාඩම්වල සටහන් නැවත කියවා නැවත උත්සාහ කරන්න."}</p></div>`) +
+      `<div class="band"><div class="wrap qz"><p><button class="btn" id="again">නව පරීක්ෂණයක්</button></p>${wrong ? `<h2 style="font-size:24px;margin:20px 0 12px">වැරදුණු ප්‍රශ්න</h2><div class="qs">${wrong}</div>` : "<p>සියල්ල නිවැරදියි! 🎉</p>"}</div></div>`;
+    document.getElementById("again").onclick = () => { quiz = null; quizView(); };
+    return;
+  }
+  const [l, i] = items[pos], q = l.mcq[i], pick = picks[pos];
+  app.innerHTML = cover(`<div class="lhead"><a class="back" href="#home">← සියලු පාඩම්</a><h1>ප්‍රශ්නය ${pos + 1} / ${items.length}</h1><div class="prog" style="background:rgba(255,255,255,.25)"><i style="width:${100 * pos / items.length}%;background:#ffe066"></i></div></div>`) +
+    `<div class="band"><div class="wrap qz"><div class="q">${srcTag("පාඩම " + l.id + " – " + l.title)}${q.src ? " " + srcTag(q.src) : ""}<p class="qt">${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o, j) => `<button data-j="${j + 1}" ${pick != null ? "disabled" : ""} class="${pick != null ? (j + 1 === q.a ? "right" : j + 1 === pick ? "wrong" : "") : ""}"><b>(${j + 1})</b><span>${esc(o)}</span></button>`).join("")}</div>
+    ${pick != null ? `<div class="fb ${pick === q.a ? "ok" : "no"}"><strong>${pick === q.a ? "✔ නිවැරදියි!" : "✘ වැරදියි – නිවැරදි පිළිතුර (" + q.a + ")"}</strong>${esc(q.e)}</div><p><button class="btn" id="nx">${pos + 1 < items.length ? "ඊළඟ ප්‍රශ්නය →" : "ලකුණු බලන්න"}</button></p>` : ""}</div>
+    <p><button class="btn line" id="quit">පරීක්ෂණය නවත්වන්න</button></p></div></div>`;
+  app.querySelectorAll(".opts button").forEach(b => b.onclick = () => { quiz.picks[pos] = +b.dataset.j; quizView(); });
+  const nx = document.getElementById("nx"); if (nx) { nx.onclick = () => { quiz.pos++; quizView(); }; nx.focus(); }
+  document.getElementById("quit").onclick = () => { quiz = null; location.hash = "#home"; };
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  const m = h.match(/^l-(\d+)(?:-(mcq|sq|terms))?$/);
+  if (m) lesson(+m[1], m[2] || "");
+  else if (h === "past") past();
+  else if (h === "quiz") quizView();
+  else home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
