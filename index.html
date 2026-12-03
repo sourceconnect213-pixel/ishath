@@ -2,8 +2,18 @@
 <html lang="si">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>විද්‍යාව 10 ශ්‍රේණිය</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1c4fd6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="විද්‍යාව 10">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-startup-image" href="/icons/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Yaldevi:wght@500;700&display=swap" rel="stylesheet">
@@ -110,11 +120,53 @@ mark{background:#ffe066;color:#14213d;border-radius:3px}
 .prog i{display:block;height:100%;background:var(--cover)}
 .foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.notes{gap:22px}.note{--r:0deg!important}.meter{flex-basis:100%}}
+/* ---- iPhone app shell: notch + home bar safe areas, bottom tab bar, install hint ---- */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+.cover{padding-top:calc(env(safe-area-inset-top) + clamp(18px,3.5vw,48px))}
+.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--cover);z-index:30}
+.tabs{top:env(safe-area-inset-top);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:4px max(6px,env(safe-area-inset-left)) env(safe-area-inset-bottom);background:light-dark(rgba(255,255,255,.92),rgba(20,29,49,.92));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;text-decoration:none;color:var(--soft);font-size:11.5px;font-weight:600;border-radius:12px}
+.bnav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bnav a[aria-current=page]{color:light-dark(#1c4fd6,#8fb0ff)}
+.bnav a:active{background:var(--chip)}
+.ih{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:31;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 44px 14px 16px;font-size:14.5px;line-height:1.5;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.ih b{display:block;font-size:15.5px;margin-bottom:2px}
+.ih .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:20px}
+.ih svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}}
+@media(hover:none){.card:hover{transform:none}.card:active,.pager a:active,.res a:active{transform:scale(.98);background:var(--chip)}.opts button:active:not(:disabled),.btn:active,.chip:active{filter:brightness(.92)}}
+@media(max-width:600px){
+  .band{padding-top:18px;padding-bottom:20px}
+  .cover{padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:20px}
+  .cover h1{font-size:28px}.lhead h1{font-size:26px}
+  .cover p{font-size:14.5px;line-height:1.55}
+  .tools{margin-top:16px}.tools input{flex-basis:100%}.tools .btn{flex:1 1 0;justify-content:center}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .card{padding:14px}.card h3{font-size:19px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
+  #pk.chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .tabs{padding-left:12px;padding-right:12px}.tabs a{padding:10px 13px;font-size:15px}
+  .q{padding:14px}.qs{gap:12px}
+  .secs span{font-size:13px}
+  .pager a{flex-basis:100%}
+  .sec-h h2{font-size:22px}
+}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
+<div class="sbar" aria-hidden="true"></div>
 <div id="app"><div class="band cover"><div class="wrap"><h1>විද්‍යාව 10 ශ්‍රේණිය</h1><p>පූරණය වෙමින්…</p></div></div></div>
+<nav class="bnav" aria-label="ප්‍රධාන මෙනුව">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg>පාඩම්</a>
+  <a href="#quiz" data-nav="quiz"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9l1.5 1.5 3-3M8.5 15h7"/></svg>පරීක්ෂණය</a>
+  <a href="#past" data-nav="past"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h6"/></svg>O/L ප්‍රශ්න</a>
+  <a href="#home" data-nav="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>සොයන්න</a>
+</nav>
 <script>window.LESSONS=[];function L(x){window.LESSONS.push(x)}function P(id,kind,q){var l=window.LESSONS.find(function(x){return x.id===id});if(l)l[kind].push(q)}</script>
 <script src="data/l01.js"></script><script src="data/l02.js"></script><script src="data/l03.js"></script><script src="data/l04.js"></script>
 <script src="data/l05.js"></script><script src="data/l06.js"></script><script src="data/l07.js"></script><script src="data/l08.js"></script>
@@ -334,9 +386,33 @@ function route() {
   else if (h === "quiz") quizView();
   else home();
   window.scrollTo(0, 0);
+  const cur = h === "quiz" || h === "past" ? h : (m ? "" : "home");
+  document.querySelectorAll(".bnav a").forEach(a => a.dataset.nav === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 window.addEventListener("hashchange", route);
 route();
+
+// "සොයන්න" tab: open home and focus the search box
+document.querySelector('[data-nav="search"]').addEventListener("click", e => {
+  e.preventDefault();
+  if (location.hash !== "#home" && location.hash !== "") { location.hash = "#home"; }
+  setTimeout(() => { const q = document.getElementById("q"); if (q) { q.scrollIntoView({block: "center"}); q.focus(); } }, 60);
+});
+
+// Offline support
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+
+// iPhone Safari: show how to add to the Home Screen (only when not already opened as an app)
+const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let hinted = false; try { hinted = localStorage.getItem("sci10-ih") === "1"; } catch (e) {}
+if (isIOS && !standalone && !hinted) {
+  const d = document.createElement("div");
+  d.className = "ih"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "App එකක් ලෙස දාගන්න");
+  d.innerHTML = `<b>📲 App එකක් ලෙස දාගන්න</b>පහළ ඇති Share බොත්තම <svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 11v9h14v-9"/></svg> ඔබා <b style="display:inline;font-size:inherit">“Add to Home Screen”</b> තෝරන්න. එවිට offline වුණත් භාවිත කළ හැක.<button class="x" aria-label="වසන්න">✕</button>`;
+  document.body.appendChild(d);
+  d.querySelector(".x").onclick = () => { d.remove(); try { localStorage.setItem("sci10-ih", "1"); } catch (e) {} };
+}
 }
 </script>
 </body>

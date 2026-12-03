@@ -1,0 +1,18 @@
+{
+  "name": "විද්‍යාව 10 ශ්‍රේණිය",
+  "short_name": "විද්‍යාව 10",
+  "description": "10 ශ්‍රේණිය විද්‍යාව – කෙටි සටහන්, බහුවරණ, ව්‍යුහගත හා O/L ප්‍රශ්න",
+  "lang": "si",
+  "start_url": "/#home",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c4fd6",
+  "theme_color": "#1c4fd6",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
