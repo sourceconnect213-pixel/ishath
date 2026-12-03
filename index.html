@@ -386,7 +386,7 @@ function route() {
   else if (h === "quiz") quizView();
   else home();
   window.scrollTo(0, 0);
-  const cur = h === "quiz" || h === "past" ? h : (m ? "" : "home");
+  const cur = h === "quiz" || h === "past" ? h : "home";
   document.querySelectorAll(".bnav a").forEach(a => a.dataset.nav === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 window.addEventListener("hashchange", route);
